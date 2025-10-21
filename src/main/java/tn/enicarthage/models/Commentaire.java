@@ -3,7 +3,9 @@ package tn.enicarthage.models;
 import com.fasterxml.jackson.annotation.*;
 import jakarta.persistence.*;
 import java.util.Date;
+import lombok.*;
 
+@Data
 @Entity
 @Table(name = "commentaire")
 public class Commentaire {

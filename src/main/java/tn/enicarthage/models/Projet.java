@@ -78,7 +78,8 @@ public class Projet {
     	            case "valide":
     	            case "validee":
     	            case "valider":
-    	            case "termine":
+    	            case "terminé":
+    	            	return valide;
     	            case "terminee":
     	                return valide;
     	            case "annulee":

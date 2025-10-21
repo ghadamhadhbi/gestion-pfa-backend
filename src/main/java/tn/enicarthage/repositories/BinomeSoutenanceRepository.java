@@ -1,6 +1,8 @@
 package tn.enicarthage.repositories;
 
 import tn.enicarthage.models.Binome;
+import tn.enicarthage.models.Projet;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -8,6 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface BinomeSoutenanceRepository extends JpaRepository<Binome, Integer> {
@@ -27,4 +30,9 @@ public interface BinomeSoutenanceRepository extends JpaRepository<Binome, Intege
     // Find binomes with specific project choice
     @Query("SELECT b FROM Binome b JOIN b.choixProjets c WHERE c.projet.id = :projetId")
     List<Binome> findByProjetChoice(@Param("projetId") Integer projetId);
+    
+Optional<Binome> findById(Integer id);
+    
+    
+    Optional<Binome> findByProjetAffecte(Projet projet);
 }

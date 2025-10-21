@@ -5,10 +5,13 @@ import org.springframework.stereotype.Repository;
 
 import tn.enicarthage.models.Binome;
 import tn.enicarthage.models.Etudiant;
+import tn.enicarthage.models.Projet;
 
 import java.util.Optional;
 
 @Repository
 public interface BinomeRepository extends JpaRepository<Binome, Integer> {
     Optional<Binome> findByEtud1OrEtud2(Etudiant etud1, Etudiant etud2);
+    
+;
 }

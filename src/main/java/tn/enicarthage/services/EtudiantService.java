@@ -2,6 +2,10 @@ package tn.enicarthage.services;
 
 import tn.enicarthage.models.Etudiant;
 import tn.enicarthage.repositories.EtudiantRepository;
+
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 
 @Service
@@ -15,4 +19,14 @@ public class EtudiantService {
     public Etudiant createEtudiant(Etudiant etudiant) {
         return etudiantRepository.save(etudiant);
     }
+    
+    public Optional<Etudiant> getEtudiantByMatricule(String matricule) {
+        return etudiantRepository.findByMatricule(matricule);
+    }
+    
+    public List<Etudiant> getAllEtudiants() {
+        return etudiantRepository.findAll();
+    }
+
+
 }

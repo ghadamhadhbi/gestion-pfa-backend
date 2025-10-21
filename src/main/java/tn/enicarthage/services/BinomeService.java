@@ -3,11 +3,13 @@ package tn.enicarthage.services;
 import tn.enicarthage.dto.BinomeDTO;
 import tn.enicarthage.models.Binome;
 import tn.enicarthage.models.ChoixProjet;
+import tn.enicarthage.models.Projet;
 import tn.enicarthage.repositories.BinomeRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -37,6 +39,5 @@ public class BinomeService {
                     .collect(Collectors.toList()) // Collect the titles in a list
         )).collect(Collectors.toList()); // Collect the BinomeDTO objects in a list
     }
-
-
+    
 }

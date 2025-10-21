@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import tn.enicarthage.models.Projet;
 import tn.enicarthage.services.ProjetService;
 
+import java.awt.PageAttributes.MediaType;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -40,7 +41,7 @@ public class ProjetController {
 
     @GetMapping("/filter")
     public ResponseEntity<List<Projet>> filterProjets(
-            @RequestParam(name = "status", required = false) String status,
+            @RequestParam(name = "status", required = false) Projet.Etat status,
             @RequestParam(name = "searchTerm", required = false) String searchTerm,
             @RequestParam(name = "filiere", required = false) String filiere) {
 
@@ -75,7 +76,7 @@ public class ProjetController {
     }
 
 
-    @PostMapping
+    @PostMapping(consumes = {"application/json", "application/json;charset=UTF-8"})
     public ResponseEntity<Projet> createProjet(@RequestBody Projet projet) {
         Projet savedProjet = projetService.saveProjet(projet);
         return new ResponseEntity<>(savedProjet, HttpStatus.CREATED);

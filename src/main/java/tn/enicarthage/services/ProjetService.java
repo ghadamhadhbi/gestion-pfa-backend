@@ -24,7 +24,7 @@ public class ProjetService {
         return projetRepository.findAll();
     }
 
-    public List<Projet> getProjetsByEtat(String etat) {
+    public List<Projet> getProjetsByEtat(Projet.Etat etat) {
         return projetRepository.findByEtat(etat);
     }
 
